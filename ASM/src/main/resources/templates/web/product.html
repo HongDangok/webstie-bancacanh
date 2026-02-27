@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sản phẩm</title>
+<!-- Bootstrap 5 -->
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+<link rel="stylesheet"
+	href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+<link rel="stylesheet"
+	href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<!-- Custom CSS -->
+<link rel="stylesheet" th:href="@{/css/product.css}">
+<link rel="stylesheet" th:href="@{/css/header.css}">
+<link rel="stylesheet" th:href="@{/css/footer-chatbox-backtotop.css}">
+<style>
+  body {
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 100vh;
+  }
+  
+  h2 {
+    font-weight: 700;
+    color: #2c3e50;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    margin-bottom: 2rem;
+  }
+  
+  .dropdown .btn {
+    border-radius: 15px !important;
+    padding: 10px 20px;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+  
+  .dropdown .btn:hover {
+    border-color: #667eea;
+    background: rgba(255, 255, 255, 1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.2);
+  }
+  
+  .dropdown-menu {
+    border-radius: 15px !important;
+    border: none !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95) !important;
+    padding: 10px;
+    margin-top: 8px;
+  }
+  
+  .dropdown-item {
+    border-radius: 10px !important;
+    padding: 10px 16px !important;
+    transition: all 0.2s ease;
+    margin: 2px 0;
+  }
+  
+  .dropdown-item:hover {
+    background: linear-gradient(90deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1)) !important;
+    transform: translateX(5px);
+  }
+  
+  .product-card {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 20px !important;
+    overflow: hidden;
+    background: #fff;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: none !important;
+  }
+  
+  .product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  }
+  
+  .product-card img {
+    transition: transform 0.4s ease;
+    border-radius: 20px 20px 0 0;
+  }
+  
+  .product-card:hover img {
+    transform: scale(1.05);
+  }
+  
+  .product-card .card-body {
+    padding: 1.5rem;
+  }
+  
+  .product-card .card-title {
+    font-weight: 600;
+    color: #2c3e50;
+    margin-bottom: 0.75rem;
+  }
+  
+  .product-card .new-price {
+    color: #e74c3c;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+  
+  .alert-info {
+    border-radius: 15px;
+    border: none;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  }
+  
+  .pagination .page-link {
+    border-radius: 12px !important;
+    margin: 0 4px;
+    border: 2px solid rgba(102, 126, 234, 0.2);
+    transition: all 0.3s ease;
+  }
+  
+  .pagination .page-link:hover {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white !important;
+    border-color: #667eea;
+    transform: translateY(-2px);
+  }
+  
+  .pagination .page-item.active .page-link {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    border-color: #667eea;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+  }
+</style>
+</head>
+<body>
+	<!-- Header -->
+	<div th:replace="~{fragments/header :: siteHeader}"></div>
+
+	<div class="container my-5">
+		<!-- Tiêu đề -->
+		<h2 class="text-center mb-4">Sản Phẩm</h2>
+
+		<!-- Bộ lọc ngang dạng dropdown -->
+		<div class="container w-75 mx-auto my-4">
+			<div
+				class="d-flex flex-wrap align-items-center gap-3 justify-content-start">
+				<!-- Dropdown Danh mục -->
+				<div class="dropdown">
+					<button class="btn btn-outline-secondary dropdown-toggle"
+						type="button" id="categoryDropdown" data-bs-toggle="dropdown"
+						aria-expanded="false">
+						<span th:text="${selectedCategoryName}">Danh mục</span>
+					</button>
+					<ul class="dropdown-menu" aria-labelledby="categoryDropdown">
+						<li><a class="dropdown-item"
+							th:href="@{/product(page=0, size=${productPage.size})}"
+							th:classappend="${selectedCategory == null ? 'active' : ''}">
+								Tất cả </a></li>
+						<li th:each="category : ${categories}"><a
+							class="dropdown-item"
+							th:href="@{/product/category/{id}(id=${category.id}, page=0, size=${productPage.size})}"
+							th:classappend="${selectedCategory == category.id ? 'active' : ''}"
+							th:text="${category.name}"></a></li>
+					</ul>
+				</div>
+
+				<!-- Dropdown Lọc theo giá -->
+				<div class="dropdown">
+					<button class="btn btn-outline-secondary dropdown-toggle"
+						type="button" id="priceDropdownButton" data-bs-toggle="dropdown"
+						aria-expanded="false">Lọc theo giá</button>
+					<ul class="dropdown-menu" aria-labelledby="priceDropdownButton">
+						<li><a class="dropdown-item price-sort" href="#"
+							data-sort="asc">Thấp đến cao</a></li>
+						<li><a class="dropdown-item price-sort" href="#"
+							data-sort="desc">Cao đến thấp</a></li>
+					</ul>
+				</div>
+
+			</div>
+		</div>
+	</div>
+
+	<!-- Nội dung chính -->
+	<main class="flex-grow-1">
+		<div class="col-12 mb-5">
+			<div class="container px-3">
+				<!-- Danh sách sản phẩm -->
+				<d<div class="row justify-content-center" th:if="${productPage.hasContent()}">
+                    <div th:each="product : ${productPage.content}" class="col-md-4 mb-4">
+                        <div class="card product-card shadow-sm border-0 rounded-3">
+                            <a th:href="@{/product/detail/{id}(id=${product.id})}" class="text-decoration-none text-dark">
+                                <img th:src="${imageUrls[product.id]}" class="card-img-top rounded-3" th:alt="${product.name}">
+                                <div class="card-body text-center">
+                                    <h5 class="card-title" th:text="${product.name}"></h5>
+                                    <div class="price-container">
+                                        <strong class="new-price" th:if="${formattedPrices[product.id] != 'COMING SOON'}"
+                                                th:text="${formattedPrices[product.id] + ' VND'}"></strong>
+                                        <strong class="new-price coming-soon" th:if="${formattedPrices[product.id] == 'COMING SOON'}"
+                                                th:text="'COMING SOON'"></strong>
+                                    </div>
+                                </div>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+				<div class="alert alert-info text-center"
+					th:if="${!productPage.hasContent()}">
+					<p>Không có sản phẩm nào khớp với bộ lọc hoặc trang hiện tại.</p>
+				</div>
+
+				<!-- Phân trang -->
+				<nav aria-label="Page navigation"
+					th:if="${productPage.totalPages > 1}">
+					<ul class="pagination justify-content-center mt-4">
+						<li class="page-item" th:if="${productPage.number > 0}"><a
+							class="page-link text-dark"
+							th:href="@{/product(page=${productPage.number - 1}, size=${productPage.size}, category=${selectedCategory})}"
+							aria-label="Trước">« Trước</a></li>
+						<li class="page-item"
+							th:each="i : ${#numbers.sequence(0, productPage.totalPages - 1)}"
+							th:classappend="${i == productPage.number ? 'active' : ''}">
+							<a class="page-link text-dark"
+							th:href="@{/product(page=${i}, size=${productPage.size}, category=${selectedCategory})}"
+							th:text="${i + 1}"></a>
+						</li>
+						<li class="page-item"
+							th:if="${productPage.number + 1 < productPage.totalPages}">
+							<a class="page-link text-dark"
+							th:href="@{/product(page=${productPage.number + 1}, size=${productPage.size}, category=${selectedCategory})}"
+							aria-label="Sau">Sau »</a>
+						</li>
+					</ul>
+				</nav>
+			</div>
+		</div>
+	</main>
+
+	<!-- Back to Top Button -->
+	<button id="backToTop" title="Lên đầu trang">↑</button>
+	<script src="https://app.tudongchat.com/js/chatbox.js"></script>
+	<script>
+		const tudong_chatbox = new TuDongChat('rcAWY0gPAIyrID6TbMt_5')
+		tudong_chatbox.initial()
+	</script>
+
+	<div th:replace="~{fragments/footer :: siteFooter}"></div>
+	<!-- Bootstrap JS -->
+	<script
+		src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+	<!-- Custom JS -->
+	<script type="module" src="/js/main.js"></script>
+</body>
+</html>

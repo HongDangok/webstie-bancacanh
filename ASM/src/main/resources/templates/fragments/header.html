@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:fragment="siteHeader">
+<!-- HEADER -->
+<style>
+  .custom-header {
+    background-image: url('/images/anh-header.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    backdrop-filter: blur(2px);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+  }
+  
+  .custom-header .navbar-brand {
+    transition: all 0.3s ease;
+    padding: 8px 16px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  }
+  
+  .custom-header .navbar-brand:hover {
+    background: rgba(255, 255, 255, 0.25);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+  }
+  
+  .nav-link-hover {
+    position: relative;
+    padding: 8px 16px !important;
+    border-radius: 10px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .nav-link-hover::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background: linear-gradient(90deg, #4a90e2, #7b68ee);
+    border-radius: 2px;
+    transform: translateX(-50%);
+    transition: width 0.3s ease;
+  }
+  
+  .nav-link-hover:hover {
+    background: rgba(255, 255, 255, 0.2);
+    backdrop-filter: blur(5px);
+    transform: translateY(-2px);
+    color: #4a90e2 !important;
+  }
+  
+  .nav-link-hover:hover::before {
+    width: 80%;
+  }
+  
+  .search-form {
+    position: relative;
+  }
+  
+  .search-input {
+    border-radius: 25px !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    padding: 8px 40px 8px 16px !important;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  }
+  
+  .search-input:focus {
+    border-color: #4a90e2 !important;
+    background: rgba(255, 255, 255, 1) !important;
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.2);
+    outline: none;
+  }
+  
+  .search-icon {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #6c757d;
+    pointer-events: none;
+  }
+  
+  .cart-btn, .btn-outline-dark {
+    border-radius: 25px !important;
+    border: 2px solid rgba(255, 255, 255, 0.3) !important;
+    background: rgba(255, 255, 255, 0.9) !important;
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 8px 16px;
+  }
+  
+  .cart-btn:hover, .btn-outline-dark:hover {
+    background: rgba(255, 255, 255, 1) !important;
+    border-color: #4a90e2 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(74, 144, 226, 0.25);
+  }
+  
+  .cart-badge {
+    background: linear-gradient(135deg, #ff6b6b, #ee5a6f) !important;
+    border-radius: 12px;
+    padding: 2px 8px;
+    font-size: 0.75rem;
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.4);
+  }
+  
+  .dropdown-menu {
+    border-radius: 15px !important;
+    border: none !important;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15) !important;
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.95) !important;
+    padding: 8px;
+    margin-top: 10px;
+  }
+  
+  .dropdown-item {
+    border-radius: 10px !important;
+    padding: 10px 16px !important;
+    transition: all 0.2s ease;
+    margin: 2px 0;
+  }
+  
+  .dropdown-item:hover {
+    background: linear-gradient(90deg, rgba(74, 144, 226, 0.1), rgba(123, 104, 238, 0.1)) !important;
+    transform: translateX(5px);
+  }
+  
+  .navbar-toggler {
+    border-radius: 10px;
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(10px);
+  }
+</style>
+<nav class="navbar navbar-expand-lg sticky-top custom-header">
+  <div class="container py-3">
+    <a class="navbar-brand fw-bold fs-4 text-dark" th:href="@{/home}">Dương Nguyễn<span class="text-dark">®</span></a>
+
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navbarNav">
+      <!-- MENU LINKS -->
+      <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-4">
+        <li class="nav-item">
+          <a class="nav-link fw-semibold nav-link-hover text-dark" th:href="@{/home}">Trang chủ</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-semibold nav-link-hover text-dark" th:href="@{/product}">Sản phẩm</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link fw-semibold nav-link-hover text-dark" th:href="@{/introduction}">Giới thiệu</a>
+        </li>
+      </ul>
+
+      <!-- SEARCH + CART + ACCOUNT -->
+      <div class="d-flex align-items-center gap-3">
+        <!-- SEARCH -->
+        <form th:action="@{/product/search}" method="GET" class="position-relative search-form">
+          <input class="form-control form-control-sm search-input" type="search" name="keyword" placeholder="Tìm sản phẩm..." th:value="${keyword}">
+          <i class="bi bi-search search-icon"></i>
+        </form>
+
+        <!-- CART -->
+        <a href="/cart" class="btn btn-outline-dark cart-btn position-relative shake-on-add">
+          <i class="bi bi-cart-fill fs-5"></i>
+          <span class="cart-badge" th:text="${cartItemCount > 0 ? cartItemCount : ''}" th:if="${cartItemCount > 0}"></span>
+        </a>
+
+        <!-- ACCOUNT DROPDOWN -->
+        <div class="dropdown">
+          <button class="btn btn-outline-dark btn-sm rounded-pill px-3 dropdown-toggle" type="button" id="accountDropdown" data-bs-toggle="dropdown">
+            <i class="bi bi-person-circle me-1"></i>
+            <span th:text="${session.user != null ? session.user.fullname : 'Tài khoản'}"></span>
+          </button>
+          <ul class="dropdown-menu dropdown-menu-end animate-dropdown">
+            <li th:if="${session.user != null}"><a class="dropdown-item" th:href="@{/orders}"><i class="bi bi-receipt"></i> Đơn hàng</a></li>
+            <li th:if="${session.user != null}"><a class="dropdown-item" th:href="@{/user/edit}"><i class="bi bi-pencil-square"></i> Thông tin cá nhân</a></li>
+            <li th:if="${session.user != null}"><a class="dropdown-item text-danger" th:href="@{/logout}"><i class="bi bi-box-arrow-right"></i> Đăng xuất</a></li>
+            <li th:if="${session.user == null}"><a class="dropdown-item" th:href="@{/login}"><i class="bi bi-box-arrow-in-right"></i> Đăng nhập</a></li>
+            <li th:if="${session.user == null}"><a class="dropdown-item" th:href="@{/register}"><i class="bi bi-person-plus"></i> Đăng ký</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</nav>
+</div>
+</body>
+</html>

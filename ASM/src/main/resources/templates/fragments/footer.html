@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+</head>
+<body>
+<div th:fragment="siteFooter">
+<style>
+  .soft-footer {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    box-shadow: 0 -4px 20px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .soft-footer::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url('data:image/svg+xml,<svg width="100" height="100" xmlns="http://www.w3.org/2000/svg"><defs><pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse"><path d="M 40 0 L 0 0 0 40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+    opacity: 0.3;
+  }
+  
+  .soft-footer > .container {
+    position: relative;
+    z-index: 1;
+  }
+  
+  .soft-footer h5 {
+    color: #fff;
+    margin-bottom: 20px;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+  
+  .soft-footer a {
+    transition: all 0.3s ease;
+    display: inline-block;
+    border-radius: 8px;
+    padding: 4px 8px;
+    margin: -4px -8px;
+  }
+  
+  .soft-footer a:hover {
+    background: rgba(255, 255, 255, 0.15);
+    transform: translateX(5px);
+    color: #fff !important;
+  }
+  
+  .soft-footer .social-icon {
+    width: 45px;
+    height: 45px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(10px);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    margin: 0 8px;
+  }
+  
+  .soft-footer .social-icon:hover {
+    transform: translateY(-5px) scale(1.1);
+    background: rgba(255, 255, 255, 0.25);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+  }
+  
+  .soft-footer .social-icon.facebook:hover {
+    background: linear-gradient(135deg, #1877f2, #42a5f5);
+  }
+  
+  .soft-footer .social-icon.tiktok:hover {
+    background: linear-gradient(135deg, #000000, #ff0050);
+  }
+  
+  .soft-footer .social-icon.instagram:hover {
+    background: linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+  }
+  
+  .soft-footer ul li {
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+  }
+  
+  .soft-footer ul li:hover {
+    transform: translateX(5px);
+  }
+  
+  .soft-footer .store-location {
+    border-radius: 8px;
+    padding: 6px 10px;
+  }
+</style>
+  <footer class="text-white py-5 soft-footer">
+    <div class="container">
+      <div class="row">
+        <div class="col-md-4 mb-4">
+          <h5 class="fw-bold fs-4">Dương Nguyễn®</h5>
+          <p class="mb-2" style="opacity: 0.9;">Chất lượng đỉnh - Trải nghiệm xứng tầm.</p>
+          <ul class="list-unstyled small" style="opacity: 0.85;">
+            <li><i class="fas fa-certificate text-warning me-2"></i>Luôn cập nhật các sản phẩm mới nhất</li>
+            <li><i class="fas fa-check-circle text-success me-2"></i>100% sản phẩm chính hãng</li>
+            <li><i class="fas fa-globe-asia text-info me-2"></i>Giao hàng toàn quốc & quốc tế</li>
+          </ul>
+        </div>
+        <div class="col-md-2 mb-4">
+          <h5 class="fw-bold">Liên kết nhanh</h5>
+          <ul class="list-unstyled lh-lg">
+            <li><a th:href="@{/home}" class="text-white text-decoration-none">Trang chủ</a></li>
+            <li><a th:href="@{/product}" class="text-white text-decoration-none">Sản phẩm</a></li>
+            <li><a th:href="@{/introduction}" class="text-white text-decoration-none">Giới thiệu</a></li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold">Liên hệ</h5>
+          <ul class="list-unstyled lh-lg" style="opacity: 0.9;">
+            <li><i class="fas fa-envelope me-2"></i>duongnguyen@gmail.com</li>
+            <li><i class="fas fa-phone me-2"></i>0909.090.909</li>
+            <li><i class="fas fa-clock me-2"></i>9h - 21h (T2 - CN)</li>
+          </ul>
+        </div>
+        <div class="col-md-3 mb-4">
+          <h5 class="fw-bold">Địa chỉ cửa hàng</h5>
+          <ul class="list-unstyled lh-lg">
+            <li><a href="https://maps.app.goo.gl/e4x9STG4ai7fMtb66" target="_blank" class="text-white text-decoration-none store-location"><i class="fas fa-map-marker-alt me-2"></i>20 Xuân Thủy, Cầu Giấy, Hà Nội</a></li>
+          </ul>
+        </div>
+        <div class="col-md-12 mt-4 text-center">
+          <h5 class="fw-bold mb-3">Kết nối với tôi</h5>
+          <div class="d-flex justify-content-center">
+            <a th:href="@{https://www.facebook.com/}" class="social-icon facebook" title="Facebook" target="_blank" rel="noopener noreferrer"><i class="fab fa-facebook-f"></i></a>
+            <a th:href="@{https://www.tiktok.com/}" class="social-icon tiktok" title="TikTok" target="_blank" rel="noopener noreferrer"><i class="fab fa-tiktok"></i></a>
+            <a th:href="@{https://www.instagram.com/}" class="social-icon instagram" title="Instagram" target="_blank" rel="noopener noreferrer"><i class="fab fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-5 small" style="opacity: 0.8;">
+		<a th:href="@{/policy}" class="text-white text-decoration-none" style="border-radius: 8px; padding: 4px 8px;">Chính sách & Điều Khoản</a>
+        <p class="mb-0 mt-2">&copy; 2025 DUONGNGUYEN. Tất cả các quyền được bảo lưu.</p>
+      </div>
+    </div>
+  </footer>
+</div>
+</body>
+</html>

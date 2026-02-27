@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="vi" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:text="${product.name}">Chi Tiết Sản Phẩm</title>
+
+    <!-- Bootstrap 5 -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://unpkg.com/swiper/swiper-bundle.min.css" />
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" th:href="@{/css/productdetail.css}">
+    <link rel="stylesheet" th:href="@{/css/footer-chatbox-backtotop.css}">
+    <link rel="stylesheet" th:href="@{/css/header.css}">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+        }
+        
+        .product-detail {
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1);
+            background: white;
+        }
+        
+        .product-detail img {
+            transition: transform 0.4s ease;
+        }
+        
+        .product-detail:hover img {
+            transform: scale(1.02);
+        }
+        
+        .btn-dark, .btn-danger {
+            border-radius: 25px !important;
+            padding: 12px 30px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn-dark {
+            background: linear-gradient(135deg, #2c3e50, #34495e);
+        }
+        
+        .btn-dark:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(44, 62, 80, 0.4);
+        }
+        
+        .btn-danger {
+            background: linear-gradient(135deg, #e74c3c, #c0392b);
+        }
+        
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(231, 76, 60, 0.4);
+        }
+        
+        .form-control {
+            border-radius: 12px !important;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .form-control:focus {
+            border-color: #667eea;
+            box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+        }
+        
+        .product-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #e74c3c;
+            margin: 1rem 0;
+        }
+        
+        .card {
+            border-radius: 20px !important;
+            border: none !important;
+            box-shadow: 0 8px 30px rgba(0, 0, 0, 0.1) !important;
+            overflow: hidden;
+        }
+        
+        .variant-container { margin-bottom: 1.5rem; }
+        .variant-label { font-weight: 600; margin-bottom: 0.5rem; color: #2c3e50; }
+        .variant-btn { 
+            margin: 0.25rem; 
+            border-radius: 12px !important; 
+            transition: all 0.3s ease;
+            border: 2px solid rgba(102, 126, 234, 0.2);
+        }
+        .variant-btn.active { 
+            border-color: #667eea; 
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: #fff;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        .variant-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+        .variant-btn:hover:not(:disabled) { 
+            background: rgba(102, 126, 234, 0.1);
+            transform: translateY(-2px);
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div th:replace="fragments/header :: siteHeader"></div>
+
+    <!-- Main Content -->
+    <div class="container my-5" id="productContainer" th:data-product-id="${product.id}">
+        <div class="row">
+            <!-- Hình ảnh sản phẩm -->
+            <div class="col-md-6">
+                <div class="product-detail">
+                    <img th:src="${images != null and !images.isEmpty() ? images[0].imageUrl : '/path/to/placeholder.jpg'}"
+                         alt="Product Image" class="img-fluid rounded" id="mainImage">
+                </div>
+
+                <!-- Thumbnails Slideshow -->
+                <div class="mt-3" th:if="${images != null and !images.isEmpty()}">
+                    <div class="swiper thumbnail-slider">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide" th:each="image, iterStat : ${images}">
+                                <img th:src="${image.imageUrl}"
+                                     th:classappend="${iterStat.index == 0 ? 'thumbnail-img active' : 'thumbnail-img'}"
+                                     alt="Thumbnail" onclick="changeImage(this)">
+                            </div>
+                        </div>
+                        <div class="swiper-button-prev thumbnail-prev"><i class="fas fa-chevron-left"></i></div>
+                        <div class="swiper-button-next thumbnail-next"><i class="fas fa-chevron-right"></i></div>
+                        <div class="swiper-pagination"></div>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning" th:if="${images == null or images.isEmpty()}">
+                    <p>Không có hình ảnh cho sản phẩm này.</p>
+                </div>
+            </div>
+
+            <!-- Thông tin sản phẩm -->
+            <div class="col-md-6">
+                <h3 th:text="${product.name}">Tên sản phẩm</h3>
+
+                <strong class="text-danger product-price"
+                        th:text="${variants != null and !variants.isEmpty() ? #numbers.formatDecimal(variants[0].price, 0, 'COMMA', 0, 'POINT') + ' VNĐ' : 'COMING SOON'}">
+                    0 VNĐ
+                </strong>
+
+                <p class="product-description mt-3"
+                   th:text="${product.description != null ? product.description : 'Không có mô tả'}"></p>
+
+                <!-- Thông báo lỗi và thành công -->
+                <div th:if="${error}" class="alert alert-danger mt-3" role="alert" th:text="${error}"></div>
+                <div th:if="${success}" class="alert alert-success mt-3" role="alert" th:text="${success}"></div>
+
+                <!-- Đã đăng nhập -->
+                <form th:action="@{/cart/add}" method="POST" th:if="${session.user != null}">
+                    <input type="hidden" name="productId" th:value="${product.id}"/>
+                    <input type="hidden" id="variantId" name="variantId" value=""/>
+
+                    <div class="mb-3" th:if="${variants != null and !variants.isEmpty()}">
+                        <label for="quantity" class="form-label">Số lượng:</label>
+                        <input type="number" class="form-control" id="quantity" name="quantity" value="1" min="1" th:max="${variants[0].stock}" required>
+                    </div>
+
+                    <!-- Hiển thị số lượng tồn kho -->
+                    <div class="mb-3" th:if="${variants != null and !variants.isEmpty()}">
+                        <label class="form-label">Kho:</label>
+                        <span id="stockDisplay" class="text-muted" th:text="${variants[0].stock + ' sản phẩm có sẵn'}"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark btn-lg mt-3"
+                            th:disabled="${variants == null or variants.isEmpty()}" id="addToCartBtn">Thêm vào giỏ hàng</button>
+
+                    <a th:href="@{/cart/add/{variantId}(variantId=${variants != null and !variants.isEmpty() ? variants[0].id : 0})}"
+                       class="btn btn-danger btn-lg mt-3"
+                       th:if="${variants != null and !variants.isEmpty()}" id="buyNowBtn">Mua ngay</a>
+                </form>
+
+                <!-- Chưa đăng nhập -->
+                <div th:if="${session.user == null}">
+                    <div class="mb-3" th:if="${variants != null and !variants.isEmpty()}">
+                        <label for="quantity2" class="form-label">Số lượng:</label>
+                        <input type="number" class="form-control" id="quantity2" name="quantity" value="1" min="1" th:max="${variants[0].stock}" required>
+                    </div>
+
+                    <div class="mb-3" th:if="${variants != null and !variants.isEmpty()}">
+                        <label class="form-label">Kho:</label>
+                        <span id="stockDisplay2" class="text-muted" th:text="${variants[0].stock + ' sản phẩm có sẵn'}"></span>
+                    </div>
+
+                    <button class="btn btn-dark btn-lg mt-3" onclick="showLoginAlert()">Thêm vào giỏ hàng</button>
+                    <button class="btn btn-danger btn-lg mt-3" onclick="showLoginAlert()">Mua ngay</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sản phẩm liên quan -->
+        <div class="container my-5">
+            <h3 class="mb-4 text-center fw-bold">Sản Phẩm Cùng Loại</h3>
+
+            <div class="related-products-slider" th:if="${relatedProducts != null and !relatedProducts.isEmpty()}">
+                <div class="swiper related-products-swiper">
+                    <div class="swiper-wrapper">
+                        <div class="swiper-slide" th:each="relatedProduct : ${relatedProducts}">
+                            <div class="card h-100 shadow-sm border-0 rounded-3 product-card">
+                                <a th:href="@{/product/detail/{id}(id=${relatedProduct.id})}" class="text-decoration-none text-dark">
+                                    <img th:src="${relatedProductImages.get(relatedProduct.id)}" 
+                                         class="card-img-top rounded-3" 
+                                         alt="Related Product" 
+                                         style="height: 200px; object-fit: cover;">
+                                    <div class="card-body text-center">
+                                        <h6 class="card-title text-truncate mb-2" th:text="${relatedProduct.name}">Sản phẩm</h6>
+                                        <strong th:class="${relatedProductPrices.get(relatedProduct.id) == 'COMING SOON' ? 'coming-soon fs-5' : 'text-danger fs-5'}" 
+                                                th:text="${relatedProductPrices.get(relatedProduct.id) == 'COMING SOON' ? 'COMING SOON' : relatedProductPrices.get(relatedProduct.id) + ' VND'}">
+                                            0 VND
+                                        </strong>
+                                    </div>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Nút điều hướng -->
+                    <div class="swiper-button-prev related-prev"></div>
+                    <div class="swiper-button-next related-next"></div>
+                    <!-- Phân trang -->
+                    <div class="swiper-pagination related-pagination"></div>
+                </div>
+            </div>
+
+            <div class="alert alert-info text-center" th:if="${relatedProducts == null or relatedProducts.isEmpty()}">
+                <p>Không có sản phẩm liên quan.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Back to Top Button -->
+    <button id="backToTop" title="Lên đầu trang">↑</button>
+
+    <!-- Footer -->
+    <div th:replace="~{fragments/footer :: siteFooter}"></div>
+
+    <!-- variant data (hidden) - JS sẽ đọc từ đây -->
+    <div id="variantDataContainer" class="d-none">
+        <div class="variant-data" th:each="variant : ${variants}"
+             th:data-id="${variant.id}"
+             th:data-price="${variant.price}"
+             th:data-stock="${variant.stock}"></div>
+    </div>
+
+
+<script src="https://app.tudongchat.com/js/chatbox.js"></script>
+<script>
+  const tudong_chatbox = new TuDongChat('rcAWY0gPAIyrID6TbMt_5')
+  tudong_chatbox.initial()
+</script>
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://unpkg.com/swiper/swiper-bundle.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+    <script type="module" src="/js/main.js"></script>
+
+    <!-- Custom JS -->
+    <script>
+        // Read productId and build variants array from DOM dataset
+        const productContainer = document.getElementById('productContainer');
+        const productId = productContainer ? productContainer.dataset.productId : null;
+
+        // Build variants array from hidden elements
+        const variantNodes = document.querySelectorAll('.variant-data');
+        const variants = Array.from(variantNodes).map(node => ({
+            id: node.dataset.id || '',
+            price: parseFloat(node.dataset.price || 0),
+            stock: parseInt(node.dataset.stock || 0)
+        }));
+
+        // Auto-select first variant
+        let selectedVariantId = variants.length > 0 ? variants[0].id : null;
+
+        document.addEventListener('DOMContentLoaded', function () {
+        	// Init thumbnail slider
+            const thumbnailSlides = document.querySelectorAll('.thumbnail-slider .swiper-slide');
+            const thumbnailSlider = document.querySelector('.thumbnail-slider');
+
+            if (thumbnailSlides.length > 1) {
+                try {
+                    new Swiper('.thumbnail-slider', {
+                        slidesPerView: 4,
+                        spaceBetween: 10,
+                        navigation: {
+                            nextEl: '.thumbnail-next',
+                            prevEl: '.thumbnail-prev',
+                        },
+                        pagination: {
+                            el: '.swiper-pagination',
+                            clickable: true,
+                        },
+                        breakpoints: {
+                            768: { slidesPerView: 3 },
+                            576: { slidesPerView: 2 }
+                        }
+                    });
+                } catch (error) {
+                    console.error('Thumbnail Swiper init error:', error);
+                }
+            } else if (thumbnailSlides.length === 1) {
+                thumbnailSlider.classList.add('single-image');
+                const thumbnailImg = thumbnailSlides[0].querySelector('.thumbnail-img');
+                if (thumbnailImg) {
+                    thumbnailImg.classList.add('active');
+                }
+            }
+
+
+            // Init related products slider
+            const relatedSlides = document.querySelectorAll('.related-products-swiper .swiper-slide');
+            if (relatedSlides.length > 0) {
+                try {
+                    new Swiper('.related-products-swiper', {
+                        slidesPerView: 4,
+                        spaceBetween: 20,
+                        loop: relatedSlides.length > 4,
+                        navigation: {
+                            nextEl: '.related-next',
+                            prevEl: '.related-prev',
+                        },
+                        pagination: {
+                            el: '.related-pagination',
+                            clickable: true,
+                        },
+                        breakpoints: {
+                            1200: { slidesPerView: 4 },
+                            768: { slidesPerView: 3 },
+                            576: { slidesPerView: 2 },
+                            0: { slidesPerView: 1 }
+                        },
+                        autoplay: {
+                            delay: 4000,
+                            disableOnInteraction: false,
+                        }
+                    });
+                } catch (error) {
+                    console.error('Related products Swiper init error:', error);
+                }
+            }
+
+            // Auto-select first variant
+            if (variants.length > 0) {
+                const variantIdInput = document.getElementById('variantId');
+                if (variantIdInput) {
+                    variantIdInput.value = variants[0].id;
+                }
+            }
+
+            // Show backToTop when scroll
+            window.addEventListener('scroll', () => {
+                const btn = document.getElementById('backToTop');
+                if (window.scrollY > 300) btn.style.display = 'block'; else btn.style.display = 'none';
+            });
+            document.getElementById('backToTop').addEventListener('click', () => window.scrollTo({top: 0, behavior: 'smooth'}));
+        });
+
+        function showLoginAlert() {
+            alert("Bạn cần đăng nhập để thêm sản phẩm vào giỏ hàng!");
+            window.location.href = "/login";
+        }
+
+        function changeImage(element) {
+            document.getElementById('mainImage').src = element.src;
+            document.querySelectorAll('.thumbnail-img').forEach(img => img.classList.remove('active'));
+            element.classList.add('active');
+        }
+
+        function updateVariantAvailability() {
+            if (variants.length === 0) return;
+            
+            const variantIdInput = document.getElementById('variantId');
+            const stockDisplay = document.getElementById('stockDisplay');
+            const stockDisplay2 = document.getElementById('stockDisplay2');
+            const quantityInput = document.getElementById('quantity');
+            const quantityInput2 = document.getElementById('quantity2');
+
+            // Use first variant
+            const variant = variants[0];
+            if (variantIdInput) {
+                variantIdInput.value = variant.id;
+            }
+            
+            if (stockDisplay) {
+                stockDisplay.textContent = variant.stock + ' sản phẩm có sẵn';
+            }
+            
+            if (stockDisplay2) {
+                stockDisplay2.textContent = variant.stock + ' sản phẩm có sẵn';
+            }
+            
+            if (quantityInput) {
+                quantityInput.max = variant.stock;
+            }
+            
+            if (quantityInput2) {
+                quantityInput2.max = variant.stock;
+            }
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            updateVariantAvailability();
+        });
+    </script>
+</body>
+</html>
